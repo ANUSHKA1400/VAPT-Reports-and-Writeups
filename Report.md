@@ -105,10 +105,8 @@ The search endpoint captures user input via the `q` query parameter and dynamica
 3. Observe the client-side JavaScript execution popping up an alert box inside the browser DOM.
 
 #### Proof of Concept (PoC)
-```html
 Payload: <iframe src="javascript:alert(1)">
 Execution Context: Client-side DOM reflection inside Angular innerHTML directive.
----
 
 ### VULN-04: Missing HTTP Security Headers & Security Misconfiguration
 
@@ -130,8 +128,14 @@ The target application fails to return essential HTTP security hardening headers
 
 #### Remediation & Prevention
 Configure server middleware (such as `helmet` for Express/Node.js) to enforce default security headers:
-```http
+
 X-Frame-Options: DENY
 X-Content-Type-Options: nosniff
 Strict-Transport-Security: max-age=31536000; includeSubDomains
 Content-Security-Policy: default-src 'self';
+---
+## 5. Conclusion & Remediation Roadmap
+
+1. **Immediate Remediation:** Implement prepared SQL statements for **VULN-01** and enforce server-side user validation for **VULN-02**.
+2. **Defensive Hardening:** Deploy global response headers via `helmet` and encode dynamic DOM outputs to fix **VULN-03** and **VULN-04**.
+3. **Verification Testing:** Perform a follow-up scan using Burp Suite to confirm all findings are remediated.
