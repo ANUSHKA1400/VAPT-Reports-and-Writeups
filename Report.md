@@ -108,3 +108,30 @@ The search endpoint captures user input via the `q` query parameter and dynamica
 ```html
 Payload: <iframe src="javascript:alert(1)">
 Execution Context: Client-side DOM reflection inside Angular innerHTML directive.
+---
+
+### VULN-04: Missing HTTP Security Headers & Security Misconfiguration
+
+* **Severity:** **LOW** (CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:L/I:N/A:N — **3.7**)
+* **OWASP Category:** A05:2021 – Security Misconfiguration
+* **Vulnerable Endpoint:** Global HTTP Response Headers
+
+#### Description
+The target application fails to return essential HTTP security hardening headers, including `X-Frame-Options`, `Strict-Transport-Security` (HSTS), and `X-Content-Type-Options`. This increases vulnerability to clickjacking and MIME-sniffing exploits.
+
+#### Steps to Reproduce
+1. Intercept any standard HTTP response from the application using **Burp Suite**.
+2. Inspect the HTTP response headers.
+3. Verify the absence of security hardening flags:
+   * `X-Frame-Options`
+   * `Content-Security-Policy`
+   * `Strict-Transport-Security`
+   * `X-Content-Type-Options`
+
+#### Remediation & Prevention
+Configure server middleware (such as `helmet` for Express/Node.js) to enforce default security headers:
+```http
+X-Frame-Options: DENY
+X-Content-Type-Options: nosniff
+Strict-Transport-Security: max-age=31536000; includeSubDomains
+Content-Security-Policy: default-src 'self';
