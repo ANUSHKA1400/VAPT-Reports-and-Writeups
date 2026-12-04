@@ -86,3 +86,25 @@ Proof of Concept (PoC)
     ]
   }
 }
+---
+
+### VULN-03: Reflected / DOM-based Cross-Site Scripting (XSS)
+
+* **Severity:** **MEDIUM** (CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:C/C:L/I:L/A:N — **6.1**)
+* **OWASP Category:** A03:2021 – Injection
+* **Vulnerable Endpoint:** `/rest/products/search`
+* **Vulnerable Parameter:** `q`
+
+#### Description
+The search endpoint captures user input via the `q` query parameter and dynamically renders it in the DOM without proper HTML entity encoding or context-aware sanitization. An attacker can construct a malicious link containing JavaScript payloads that execute within the browser session of any user opening the URL.
+
+#### Steps to Reproduce
+1. Navigate to the search endpoint in your browser:
+   `http://localhost:3000/#/search?q=<iframe src="javascript:alert(document.cookie)">`
+2. Alternatively, enter `<iframe src="javascript:alert(1)">` into the main search field.
+3. Observe the client-side JavaScript execution popping up an alert box inside the browser DOM.
+
+#### Proof of Concept (PoC)
+```html
+Payload: <iframe src="javascript:alert(1)">
+Execution Context: Client-side DOM reflection inside Angular innerHTML directive.
